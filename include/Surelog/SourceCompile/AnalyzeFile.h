@@ -50,15 +50,14 @@ class AnalyzeFile final {
         : m_chunkType(type),
           m_fromLine(from),
           m_toLine(to),
-          m_excludeLineFrom(0),
-          m_excludeLineTo(0),
+          
           m_startChar(startChar),
           m_endChar(endChar) {}
     DesignElement::ElemType m_chunkType;
     uint64_t m_fromLine;
     uint64_t m_toLine;
-    uint64_t m_excludeLineFrom;
-    uint64_t m_excludeLineTo;
+    uint64_t m_excludeLineFrom{0};
+    uint64_t m_excludeLineTo{0};
     uint64_t m_startChar;
     uint64_t m_endChar;
   };

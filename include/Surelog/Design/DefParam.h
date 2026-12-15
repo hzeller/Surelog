@@ -40,10 +40,9 @@ class DefParam final {
  public:
   explicit DefParam(std::string_view name, DefParam* parent = nullptr)
       : m_name(name),
-        m_value(nullptr),
-        m_used(false),
-        m_parent(parent),
-        m_fileContent(nullptr) {}
+        
+        m_parent(parent)
+        {}
 
   DefParam(const DefParam& orig) = delete;
 
@@ -68,10 +67,10 @@ class DefParam final {
  private:
   const std::string m_name;
   std::map<std::string, DefParam*> m_children;
-  Value* m_value;
-  bool m_used;
+  Value* m_value{nullptr};
+  bool m_used{false};
   DefParam* m_parent;
-  const FileContent* m_fileContent;
+  const FileContent* m_fileContent{nullptr};
   NodeId m_nodeId;
 };
 

@@ -81,9 +81,8 @@ class Config final {
   Config(std::string_view name, const FileContent* fC, NodeId nodeId)
       : m_name(name),
         m_fileContent(fC),
-        m_nodeId(nodeId),
-        m_used(false),
-        m_isTopLevel(false) {}
+        m_nodeId(nodeId)
+        {}
 
   std::string_view getName() const { return m_name; }
   const FileContent* getFileContent() const { return m_fileContent; }
@@ -122,8 +121,8 @@ class Config final {
   const FileContent* m_fileContent;
   NodeId m_nodeId;
 
-  bool m_used;
-  bool m_isTopLevel;
+  bool m_used{false};
+  bool m_isTopLevel{false};
   std::string m_designLib;
   std::string m_designTop;
   std::vector<std::string> m_defaultLibs;

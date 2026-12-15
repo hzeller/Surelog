@@ -47,12 +47,12 @@ class SV3_1aPpTreeListenerHelper : public CommonListenerHelper {
 
  protected:
   PreprocessFile* m_pp;
-  bool m_inActiveBranch;
-  bool m_inMacroDefinitionParsing;
-  bool m_inProtectedRegion;
-  bool m_filterProtectedRegions;
+  bool m_inActiveBranch{true};
+  bool m_inMacroDefinitionParsing{false};
+  bool m_inProtectedRegion{false};
+  bool m_filterProtectedRegions{false};
   std::set<std::string_view> m_reservedMacroNamesSet;
-  antlr4::ParserRuleContext* m_append_paused_context;
+  antlr4::ParserRuleContext* m_append_paused_context{nullptr};
   PreprocessFile::SpecialInstructions m_instructions;
 
  protected:
@@ -86,11 +86,7 @@ class SV3_1aPpTreeListenerHelper : public CommonListenerHelper {
                              antlr4::CommonTokenStream* tokens)
       : CommonListenerHelper(nullptr, tokens),
         m_pp(pp),
-        m_inActiveBranch(true),
-        m_inMacroDefinitionParsing(false),
-        m_inProtectedRegion(false),
-        m_filterProtectedRegions(false),
-        m_append_paused_context(nullptr),
+        
         m_instructions(instructions) {
     init();
   }

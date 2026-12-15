@@ -64,7 +64,7 @@ CompileSourceFile::CompileSourceFile(PathId fileId, CommandLineParser* clp,
       m_compiler(compiler),
       m_symbolTable(symbols),
       m_compilationUnit(compilationUnit),
-      m_action(Preprocess),
+      
       m_library(library),
       m_text(text) {}
 

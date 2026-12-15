@@ -164,7 +164,7 @@ class SValue final : public Value {
 
  public:
   SValue()
-      : m_type(Value::Type::Unsigned), m_size(0), m_valid(1), m_negative(0) {
+      : m_type(Value::Type::Unsigned), m_size(0), m_valid(1) {
     m_value.u_int = 0;
   }
   SValue(int64_t val, int32_t size)
@@ -176,7 +176,7 @@ class SValue final : public Value {
     m_value.s_int = val;
   }
   explicit SValue(uint64_t val)
-      : m_type(Value::Type::Unsigned), m_size(64), m_valid(1), m_negative(0) {
+      : m_type(Value::Type::Unsigned), m_size(64), m_valid(1) {
     m_value.u_int = val;
   }
   explicit SValue(int64_t val)
@@ -336,8 +336,8 @@ class LValue final : public Value {
       : m_type(type),
         m_nbWords(nbWords),
         m_valueArray(values),
-        m_valid(1),
-        m_negative(0) {}
+        m_valid(1)
+        {}
   explicit LValue(uint64_t val);
   explicit LValue(int64_t val);
   explicit LValue(double val);
@@ -445,13 +445,13 @@ class StValue final : public Value {
 
  public:
   StValue()
-      : m_type(Type::String), m_size(0), m_valid(false), m_typespec(nullptr) {}
+      : m_type(Type::String) {}
   explicit StValue(std::string_view val)
       : m_type(Type::String),
         m_value(val),
         m_size(val.size()),
-        m_valid(true),
-        m_typespec(nullptr) {}
+        m_valid(true)
+        {}
   ~StValue() final;
 
   int32_t getSize() const final { return m_size; }

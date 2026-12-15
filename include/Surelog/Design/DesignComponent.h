@@ -80,7 +80,7 @@ class DesignComponent : public ValuedComponentI, public PortNetHolder {
   SURELOG_IMPLEMENT_RTTI(DesignComponent, ValuedComponentI)
  public:
   DesignComponent(const DesignComponent* parent, DesignComponent* definition)
-      : ValuedComponentI(parent, definition), m_instance(nullptr) {}
+      : ValuedComponentI(parent, definition) {}
   ~DesignComponent() override = default;
 
   virtual uint32_t getSize() const = 0;
@@ -273,7 +273,7 @@ class DesignComponent : public ValuedComponentI, public PortNetHolder {
   ParameterVec m_orderedParameters;
   ParamAssignVec m_paramAssigns;
   std::set<std::string, std::less<>> m_explicitImports;
-  UHDM::instance* m_instance;
+  UHDM::instance* m_instance{nullptr};
   std::vector<std::pair<std::string, ExprEval>> m_scheduledParamExprEval;
   const DesignElement* m_designElement = nullptr;
   LetStmtMap m_letDecls;

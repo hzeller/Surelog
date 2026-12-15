@@ -49,10 +49,10 @@ class LoopCheck {
  private:
   class Node {
    public:
-    explicit Node(SymbolId objId) : m_objId(objId), m_visited(false) {}
+    explicit Node(SymbolId objId) : m_objId(objId) {}
     const SymbolId m_objId;
     std::set<Node*> m_toList;
-    bool m_visited;
+    bool m_visited{false};
   };
 
   std::map<SymbolId, Node*, SymbolIdLessThanComparer> m_nodes;

@@ -133,8 +133,8 @@ class ForLoopStmt : public Scope, public Statement {
   ForLoopStmt(const std::string& name, Scope* scope, Statement* parentStmt,
               const FileContent* fileContent, NodeId node, VObjectType type)
       : Scope(name, scope),
-        Statement(scope, parentStmt, fileContent, node, type),
-        m_iteratorType(VObjectType::slNoType) {}
+        Statement(scope, parentStmt, fileContent, node, type)
+        {}
 
   void addIteratorId(NodeId itrId, NodeId init_expression) {
     m_iteratorIds.emplace_back(itrId, init_expression);
@@ -153,7 +153,7 @@ class ForLoopStmt : public Scope, public Statement {
   std::vector<std::pair<NodeId, NodeId>> m_iteratorIds;
   std::vector<NodeId> m_stepIds;
   NodeId m_conditionId;
-  VObjectType m_iteratorType;
+  VObjectType m_iteratorType{VObjectType::slNoType};
 };
 
 class ForeachLoopStmt : public Scope, public Statement {

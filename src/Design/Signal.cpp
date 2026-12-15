@@ -37,13 +37,9 @@ Signal::Signal(const FileContent* fileContent, NodeId nodeId, VObjectType type,
       m_nodeId(nodeId),
       m_type(type),
       m_direction(direction),
-      m_interfaceDef(nullptr),
-      m_modPort(nullptr),
-      m_dataType(nullptr),
-      m_lowConn(nullptr),
+      
       m_packedDimension(packedDimension),
-      m_const(false),
-      m_var(false),
+      
       m_signed(is_signed) {}
 
 Signal::Signal(const FileContent* fileContent, NodeId nodeId,
@@ -52,31 +48,19 @@ Signal::Signal(const FileContent* fileContent, NodeId nodeId,
     : m_fileContent(fileContent),
       m_nodeId(nodeId),
       m_type(subnettype),
-      m_direction(VObjectType::slNoType),
-      m_interfaceDef(nullptr),
-      m_modPort(nullptr),
-      m_dataType(nullptr),
-      m_lowConn(nullptr),
+      
       m_interfaceTypeNameId(interfaceTypeNameId),
       m_unpackedDimension(unpackedDimension),
-      m_const(false),
-      m_var(false),
+      
       m_signed(is_signed) {}
 
 Signal::Signal(const FileContent* fileContent, NodeId nodeId,
                NodeId portExpressionId)
     : m_fileContent(fileContent),
       m_nodeId(nodeId),
-      m_type(VObjectType::slNoType),
-      m_direction(VObjectType::slNoType),
-      m_interfaceDef(nullptr),
-      m_modPort(nullptr),
-      m_dataType(nullptr),
-      m_lowConn(nullptr),
-      m_port_expression(portExpressionId),
-      m_const(false),
-      m_var(false),
-      m_signed(false) {}
+      
+      m_port_expression(portExpressionId)
+      {}
 
 Signal::Signal(const FileContent* fileContent, NodeId nodeId, VObjectType type,
                NodeId packedDimension, VObjectType direction, NodeId typeSpecId,
@@ -85,15 +69,11 @@ Signal::Signal(const FileContent* fileContent, NodeId nodeId, VObjectType type,
       m_nodeId(nodeId),
       m_type(type),
       m_direction(direction),
-      m_interfaceDef(nullptr),
-      m_modPort(nullptr),
-      m_dataType(nullptr),
-      m_lowConn(nullptr),
+      
       m_packedDimension(packedDimension),
       m_typeSpecId(typeSpecId),
       m_unpackedDimension(unpackedDimension),
-      m_const(false),
-      m_var(false),
+      
       m_signed(is_signed) {}
 
 Signal::Signal(const FileContent* fileContent, NodeId nodeId, VObjectType type,
@@ -103,14 +83,10 @@ Signal::Signal(const FileContent* fileContent, NodeId nodeId, VObjectType type,
       m_nodeId(nodeId),
       m_type(type),
       m_direction(direction),
-      m_interfaceDef(nullptr),
-      m_modPort(nullptr),
-      m_dataType(nullptr),
-      m_lowConn(nullptr),
+      
       m_packedDimension(packedDimension),
       m_unpackedDimension(unpackedDimension),
-      m_const(false),
-      m_var(false),
+      
       m_signed(is_signed) {}
 
 std::string Signal::getInterfaceTypeName() const {

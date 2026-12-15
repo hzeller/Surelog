@@ -251,17 +251,11 @@ PreprocessFile::PreprocessFile(PathId fileId, CompileSourceFile* csf,
       m_includer(includer),
       m_includerLine(includerLine),
       m_compileSourceFile(csf),
-      m_lineCount(0),
-      m_listener(nullptr),
+      
       m_instructions(instructions),
-      m_antlrParserHandler(nullptr),
-      m_macroInfo(nullptr),
-      m_compilationUnit(comp_unit),
-      m_pauseAppend(false),
-      m_usingCachedVersion(false),
-      m_embeddedMacroCallLine(0),
-      m_fileContent(nullptr),
-      m_verilogVersion(VerilogVersion::NoVersion) {
+      
+      m_compilationUnit(comp_unit)
+      {
   setDebug(m_compileSourceFile->m_commandLineParser->getDebugLevel());
   resetIncludeFileInfo();
   if (m_includer != nullptr) {
@@ -282,18 +276,15 @@ PreprocessFile::PreprocessFile(SymbolId macroId, CompileSourceFile* csf,
       m_includer(includer),
       m_includerLine(includerLine),
       m_compileSourceFile(csf),
-      m_lineCount(0),
-      m_listener(nullptr),
+      
       m_instructions(instructions),
-      m_antlrParserHandler(nullptr),
+      
       m_macroInfo(macroInfo),
       m_compilationUnit(comp_unit),
-      m_pauseAppend(false),
-      m_usingCachedVersion(false),
+      
       m_embeddedMacroCallLine(embeddedMacroCallLine),
-      m_embeddedMacroCallFile(embeddedMacroCallFile),
-      m_fileContent(nullptr),
-      m_verilogVersion(VerilogVersion::NoVersion) {
+      m_embeddedMacroCallFile(embeddedMacroCallFile)
+      {
   setDebug(m_compileSourceFile->m_commandLineParser->getDebugLevel());
   if (m_includer != nullptr) {
     m_includer->m_includes.push_back(this);
